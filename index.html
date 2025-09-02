@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Recovery Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f9; }
+    h1 { color: #333; }
+    .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    label { display: block; margin-top: 10px; }
+    input, button { padding: 8px; margin-top: 5px; width: 100%; }
+    button { background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    #log { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Trading Recovery Dashboard</h1>
+  <div class="card">
+    <h2>Log Trade</h2>
+    <label>Trade Date: <input type="date" id="date"></label>
+    <label>Profit / Loss ($): <input type="number" id="pnl"></label>
+    <button onclick="addTrade()">Add Trade</button>
+  </div>
+  <div class="card">
+    <h2>Trade History</h2>
+    <ul id="log"></ul>
+  </div>
+  <script>
+    let trades = JSON.parse(localStorage.getItem('trades')) || [];
+
+    function renderTrades() {
+      const log = document.getElementById('log');
+      log.innerHTML = '';
+      trades.forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = `${t.date}: $${t.pnl}`;
+        log.appendChild(li);
+      });
+    }
+
+    function addTrade() {
+      const date = document.getElementById('date').value;
+      const pnl = parseFloat(document.getElementById('pnl').value);
+      if (!date || isNaN(pnl)) {
+        alert('Please fill all fields correctly.');
+        return;
+      }
+      trades.push({date, pnl});
+      localStorage.setItem('trades', JSON.stringify(trades));
+      renderTrades();
+      document.getElementById('date').value = '';
+      document.getElementById('pnl').value = '';
+    }
+
+    renderTrades();
+  </script>
+</body>
+</html>
